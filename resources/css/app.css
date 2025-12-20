@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 🌿 Sidebar scroll behavior */
+aside {
+    overflow-y: auto !important;       /* vertical scrolling only */
+    overflow-x: hidden !important;     /* disable horizontal scroll */
+    -ms-overflow-style: none;          /* hide scrollbar for Edge/IE */
+    scrollbar-width: none;             /* hide scrollbar for Firefox */
+    max-width: 100%;                   /* prevent inner overflow */
+}
+
+aside::-webkit-scrollbar {
+    display: none;                     /* hide scrollbar (Chrome/Safari/Opera) */
+}
+
+/* 🌿 Global overflow prevention */
+html, body {
+    overflow-x: hidden;
+}
+
+/* 🌿 Smooth transitions */
+@media (min-width: 768px) {
+    aside {
+        transition: width 0.3s ease-in-out;
+    }
+}
+
+aside a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    white-space: nowrap;
+    overflow-x: hidden;
+    text-overflow: ellipsis;
+}
